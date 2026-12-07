@@ -5,6 +5,8 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
     [SerializeField] private float lifetime = 2f;
+    // update code
+    [SerializeField] private float damage = 25f;
 
     private float timer;
     private bool isReleased;
@@ -30,7 +32,11 @@ public class Projectile : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) return;
-        // kode untuk mengurangi darah musuh
+        // update kode untuk mengurangi darah musuh
+        if (other.TryGetComponent<IDamageable>(out IDamageable target))
+        {
+            target.TakeDamage(damage);
+        }
 
         ReturnToPool();
     }

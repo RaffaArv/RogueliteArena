@@ -13,11 +13,13 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController controller;
     private Camera mainCamera;
+    private Health health;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         mainCamera = Camera.main;
+        health = GetComponent<Health>();
     }
 
     // Update is called once per frame
@@ -25,12 +27,16 @@ public class PlayerController : MonoBehaviour
     {
         if (moveAction != null)
             moveAction.action.Enable();
+
+        if (health != null) health.OnDeath += HandlePlayerDeath;
     }
 
     private void OnDisable()
     {
         if (moveAction != null)
             moveAction.action.Disable();
+
+        if (health != null) health.OnDeath += HandlePlayerDeath;
     }
 
     private void Update()
@@ -81,6 +87,17 @@ public class PlayerController : MonoBehaviour
 
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
             }
+        }
+    }
+
+    private void HandlePlayerDeath()
+    {
+        Debug.Log("Game Over!!!!");
+        enabled = false;
+
+        if (TryGetComponent<PlayerWeapon>(out PlayerWeapon weapon))
+        {
+            weapon.enabled = false;
         }
     }
 }
