@@ -8,6 +8,10 @@ public class Health : MonoBehaviour, IDamageable
     private float currentHealth;
     private bool isDead;
 
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+
+    public event Action<float, float> OnHealthChanged;
     public event Action OnDeath;
 
     private void Awake()
@@ -19,7 +23,9 @@ public class Health : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
-        currentHealth -= amount;
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
         Debug.Log($"{gameObject.name} kena damage sebesar {amount}! Sisa HP: {currentHealth}");
 
         if (currentHealth <= 0f)
