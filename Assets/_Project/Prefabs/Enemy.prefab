@@ -251,6 +251,7 @@ MonoBehaviour:
   attackDamage: 10
   attackRange: 1.5
   attackCooldown: 0.8
+  expGemPrefab: {fileID: 4528551213838625920, guid: 08e9455d1c6541641af4dc0f8a6b9a70, type: 3}
 --- !u!1 &3687563339577310353
 GameObject:
   m_ObjectHideFlags: 0

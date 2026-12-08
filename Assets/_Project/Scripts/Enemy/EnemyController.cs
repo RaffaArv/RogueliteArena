@@ -14,6 +14,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float attackCooldown = 1f;
 
+    [Header("OnDeath")]
+    [SerializeField] private GameObject expGemPrefab;
+
     private CharacterController controller;
     private Health health;
     private Transform playerTarget;
@@ -76,6 +79,12 @@ public class EnemyController : MonoBehaviour
 
     private void HandleDeath()
     {
+        if (expGemPrefab != null)
+        {
+            Vector3 dropPos = new Vector3(transform.position.x, 0.5f, transform.position.z);
+            Instantiate(expGemPrefab, dropPos, Quaternion.identity);
+        }
+
         Destroy(gameObject);
     }
 }
