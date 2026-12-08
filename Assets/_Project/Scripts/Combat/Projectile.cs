@@ -11,6 +11,7 @@ public class Projectile : MonoBehaviour
     private float timer;
     private bool isReleased;
     private Action<Projectile> onRelease;
+    private float bonusDamage = 0f;
 
     public void Initialize(Action<Projectile> releaseCallback)
     {
@@ -29,13 +30,18 @@ public class Projectile : MonoBehaviour
         }
     }
 
+    public void SetBonusDamage(float bonus)
+    {
+        bonusDamage = bonus;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) return;
         // update kode untuk mengurangi darah musuh
         if (other.TryGetComponent<IDamageable>(out IDamageable target))
         {
-            target.TakeDamage(damage);
+            target.TakeDamage(damage + bonusDamage);
         }
 
         ReturnToPool();

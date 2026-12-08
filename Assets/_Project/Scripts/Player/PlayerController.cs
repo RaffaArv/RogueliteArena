@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,11 +37,13 @@ public class PlayerController : MonoBehaviour
         if (moveAction != null)
             moveAction.action.Disable();
 
-        if (health != null) health.OnDeath += HandlePlayerDeath;
+        if (health != null) health.OnDeath -= HandlePlayerDeath;
     }
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         HandleMovement();
         HandleAiming();
     }
@@ -99,6 +102,11 @@ public class PlayerController : MonoBehaviour
         {
             weapon.enabled = false;
         }
+    }
+
+    public void UpgradeMoveSpeed(float bonusSpeed)
+    {
+        moveSpeed += bonusSpeed;
     }
 }
 

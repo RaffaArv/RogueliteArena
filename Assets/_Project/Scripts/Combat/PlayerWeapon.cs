@@ -16,6 +16,7 @@ public class PlayerWeapon : MonoBehaviour
     //penyimpanan peluru
     private ObjectPool<Projectile> projectilePool;
     private float nextFireTime;
+    private float bonusDamage = 0f;
 
     private void Awake()
     {
@@ -52,6 +53,8 @@ public class PlayerWeapon : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         if (attackAction == null) return;
 
         if (attackAction.action.IsPressed() && Time.time >= nextFireTime)
@@ -67,6 +70,17 @@ public class PlayerWeapon : MonoBehaviour
 
         proj.transform.SetPositionAndRotation(firePoint.position, firePoint.rotation);
         proj.Initialize(p => projectilePool.Release(p));
+
+        proj.SetBonusDamage(bonusDamage);
     }
 
+    public void UpgradeFireRate(float bonusFireRate)
+    {
+        fireRate += bonusFireRate;
+    }
+
+    public void UpgradeDamage(float amount)
+    {
+        bonusDamage += amount;
+    }
 }

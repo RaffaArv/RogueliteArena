@@ -34,4 +34,11 @@ public class Health : MonoBehaviour, IDamageable
             OnDeath?.Invoke();
         }
     }
+
+    public void UpgradeMaxHealth(float bonusHealth)
+    {
+        maxHealth += bonusHealth;
+        currentHealth += bonusHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
 }
